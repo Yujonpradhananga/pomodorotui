@@ -1,4 +1,5 @@
 mod start_button;
+mod test;
 mod timer;
 use ratatui::run;
 use start_button::button;
