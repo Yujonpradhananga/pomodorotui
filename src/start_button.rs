@@ -4,7 +4,7 @@ use std::io;
 use std::time::{Duration, Instant};
 
 pub fn button(terminal: &mut DefaultTerminal) -> io::Result<()> {
-    let total_seconds: i32 = 1500; // 25 minutes
+    let total_seconds: i32 = 1500;
     let mut remaining = total_seconds;
     let tick_rate = Duration::from_secs(1);
     let mut last_tick = Instant::now();

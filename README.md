@@ -1,1 +1,1 @@
-### A tui pomodoro timer , ratatui.
+### A tui pomodoro timer
