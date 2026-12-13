@@ -3,11 +3,26 @@ use ratatui::{DefaultTerminal, layout::Alignment, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
+
+struct App{
+    total_seconds: i32 = 1500;
+    mut remaining = total_seconds;
+    tick_rate = Duration::from_secs(1);
+    mut last_tick = Instant::now();
+}
+
+impl App{
+    fn new(){
+    }
+
+    fn run(){
+    }
+
+    fn keyevent(){
+    }
+}
+
 pub fn button(terminal: &mut DefaultTerminal) -> io::Result<()> {
-    let total_seconds: i32 = 1500;
-    let mut remaining = total_seconds;
-    let tick_rate = Duration::from_secs(1);
-    let mut last_tick = Instant::now();
 
     loop {
         terminal.draw(|frame| {
