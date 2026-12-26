@@ -2,14 +2,14 @@ use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::symbols::border;
-use ratatui::text::{Line, Text};
+use ratatui::text::Line;
 use ratatui::widgets::{Block, Widget};
 use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
 pub struct App {
-    total_seconds: i32,
+    total_seconds: i32, //will be used when the menu is added, menu i.e to select the time
     remaining: i32,
     tick_rate: Duration,
     last_tick: Instant,
@@ -82,7 +82,7 @@ impl Widget for &App {
     }
 }
 
-pub fn button(terminal: &mut DefaultTerminal) -> io::Result<()> {
+pub fn run_app(terminal: &mut DefaultTerminal) -> io::Result<()> {
     let mut app = App {
         total_seconds: 1500,
         remaining: 1500,
