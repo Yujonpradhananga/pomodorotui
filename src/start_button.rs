@@ -4,7 +4,7 @@ use ratatui::layout::Rect;
 use ratatui::symbols::border;
 use ratatui::text::{Line, Text};
 use ratatui::widgets::{Block, Widget};
-use ratatui::{DefaultTerminal, Frame, layout::Alignment, widgets::Paragraph};
+use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
@@ -29,19 +29,21 @@ impl App {
     }
 
     fn handle_events(&mut self) -> io::Result<()> {
-        match event::read()? {
-            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
-                self.handle_key_event(key_event)
-            }
-            _ => {}
-        };
+        let timeout = self.tick_rate.saturating_sub(self.last_tick.elapsed());
+        if event::poll(timeout)? {
+            match event::read()? {
+                Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                    self.handle_key_event(key_event)
+                }
+                _ => {}
+            };
+        }
         Ok(())
     }
 
     fn handle_key_event(&mut self, key_event: KeyEvent) {
-        match key_event.code {
-            KeyCode::Char('q') => self.exit(),
-            _ => {}
+        if let KeyCode::Char('q') = key_event.code {
+            self.exit()
         }
     }
 
