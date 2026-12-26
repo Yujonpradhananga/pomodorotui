@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 
 pub struct App {
     total_seconds: i32,
+    remaining: i32,
     tick_rate: Duration,
     last_tick: Instant,
     exit: bool,
@@ -19,6 +20,7 @@ impl App {
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
         while !self.exit {
             terminal.draw(|frame| self.draw(frame))?;
+            self.tick();
             self.handle_events()?;
         }
         Ok(())
@@ -50,6 +52,17 @@ impl App {
     fn exit(&mut self) {
         self.exit = true;
     }
+
+    fn tick(&mut self) {
+        if self.last_tick.elapsed() >= self.tick_rate {
+            self.last_tick = Instant::now();
+            if self.remaining > 0 {
+                self.remaining -= 1;
+            } else {
+                self.exit()
+            }
+        }
+    }
 }
 
 impl Widget for &App {
@@ -58,8 +71,9 @@ impl Widget for &App {
         let block = Block::bordered()
             .title(title.centered())
             .border_set(border::THICK);
-
-        let counter_text = Text::from(vec![Line::from(vec!["niga".into()])]);
+        let minutes = self.remaining / 60;
+        let seconds = self.remaining % 60;
+        let counter_text = format!("{:02}:{:02}", minutes, seconds);
 
         Paragraph::new(counter_text)
             .centered()
@@ -71,6 +85,7 @@ impl Widget for &App {
 pub fn button(terminal: &mut DefaultTerminal) -> io::Result<()> {
     let mut app = App {
         total_seconds: 1500,
+        remaining: 1500,
         tick_rate: Duration::from_secs(1),
         last_tick: Instant::now(),
         exit: false,
