@@ -79,7 +79,7 @@ impl Widget for &App {
         let state = &self.current_screen;
         match state {
             State::Menu => {
-                let counter_text = format!("menu nigga");
+                let counter_text = format!("menu");
 
                 Paragraph::new(counter_text)
                     .centered()
