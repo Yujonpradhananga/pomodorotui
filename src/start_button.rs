@@ -8,20 +8,25 @@ use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
+pub enum State {
+    Menu,
+    Running,
+}
+
 pub struct App {
     total_seconds: i32, //will be used when the menu is added, menu i.e to select the time
     remaining: i32,
     tick_rate: Duration,
     last_tick: Instant,
     exit: bool,
+    current_screen: State,
 }
 
 impl App {
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
         while !self.exit {
-            terminal.draw(|frame| self.draw(frame))?;
+            terminal.draw(|test| self.draw(test))?;
             self.handle_events()?;
-
             self.tick();
         }
         Ok(())
@@ -48,6 +53,9 @@ impl App {
         if let KeyCode::Char('q') = key_event.code {
             self.exit = true;
         }
+        if let KeyCode::Char('e') = key_event.code {
+            self.current_screen = State::Running;
+        }
     }
 
     fn tick(&mut self) {
@@ -68,14 +76,27 @@ impl Widget for &App {
         let block = Block::bordered()
             .title(title.centered())
             .border_set(border::THICK);
-        let minutes = self.remaining / 60;
-        let seconds = self.remaining % 60;
-        let counter_text = format!("{:02}:{:02}", minutes, seconds);
+        let state = &self.current_screen;
+        match state {
+            State::Menu => {
+                let counter_text = format!("menu nigga");
 
-        Paragraph::new(counter_text)
-            .centered()
-            .block(block)
-            .render(area, buf);
+                Paragraph::new(counter_text)
+                    .centered()
+                    .block(block)
+                    .render(area, buf);
+            }
+            State::Running => {
+                let minutes = self.remaining / 60;
+                let seconds = self.remaining % 60;
+                let counter_text = format!("{:02}:{:02}", minutes, seconds);
+
+                Paragraph::new(counter_text)
+                    .centered()
+                    .block(block)
+                    .render(area, buf);
+            }
+        }
     }
 }
 
@@ -85,6 +106,7 @@ pub fn run_app(terminal: &mut DefaultTerminal) -> io::Result<()> {
         remaining: 1500,
         tick_rate: Duration::from_secs(1),
         last_tick: Instant::now(),
+        current_screen: State::Menu,
         exit: false,
     };
     app.run(terminal)
