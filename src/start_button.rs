@@ -8,6 +8,8 @@ use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
+use crate::start_button::State::Running;
+
 pub enum State {
     Menu,
     Running,
@@ -27,7 +29,13 @@ impl App {
         while !self.exit {
             terminal.draw(|test| self.draw(test))?;
             self.handle_events()?;
-            self.tick();
+            let state = &self.current_screen;
+            match &state {
+                State::Menu => {}
+                Running => {
+                    self.tick();
+                }
+            }
         }
         Ok(())
     }
@@ -53,7 +61,7 @@ impl App {
         if let KeyCode::Char('q') = key_event.code {
             self.exit = true;
         }
-        if let KeyCode::Char('e') = key_event.code {
+        if let KeyCode::Enter = key_event.code {
             self.current_screen = State::Running;
         }
     }
@@ -79,7 +87,7 @@ impl Widget for &App {
         let state = &self.current_screen;
         match state {
             State::Menu => {
-                let counter_text = format!("menu");
+                let counter_text = "menu".to_string();
 
                 Paragraph::new(counter_text)
                     .centered()
