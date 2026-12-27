@@ -20,8 +20,9 @@ impl App {
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
         while !self.exit {
             terminal.draw(|frame| self.draw(frame))?;
-            self.tick();
             self.handle_events()?;
+
+            self.tick();
         }
         Ok(())
     }
@@ -45,12 +46,8 @@ impl App {
 
     fn handle_key_event(&mut self, key_event: KeyEvent) {
         if let KeyCode::Char('q') = key_event.code {
-            self.exit()
+            self.exit = true;
         }
-    }
-
-    fn exit(&mut self) {
-        self.exit = true;
     }
 
     fn tick(&mut self) {
@@ -59,7 +56,7 @@ impl App {
             if self.remaining > 0 {
                 self.remaining -= 1;
             } else {
-                self.exit()
+                self.exit = true;
             }
         }
     }
