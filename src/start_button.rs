@@ -31,7 +31,9 @@ impl App {
             self.handle_events()?;
             let state = &self.current_screen;
             match &state {
-                State::Menu => {}
+                State::Menu => {
+                    self.last_tick = Instant::now();
+                }
                 Running => {
                     self.tick();
                 }
@@ -63,6 +65,7 @@ impl App {
         }
         if let KeyCode::Enter = key_event.code {
             self.current_screen = State::Running;
+            self.last_tick = Instant::now();
         }
     }
 
