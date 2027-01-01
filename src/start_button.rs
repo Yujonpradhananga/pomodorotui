@@ -23,7 +23,7 @@ pub struct App {
     last_tick: Instant,
     exit: bool,
     current_screen: State,
-    menulist: MenuList,
+    menu: MenuList,
 }
 
 impl App {
@@ -117,7 +117,7 @@ pub fn run_app(terminal: &mut DefaultTerminal) -> io::Result<()> {
     let mut app = App {
         total_seconds: 1500,
         remaining: 1500,
-        menulist: MenuList,
+        menu: MenuList::default(),
         tick_rate: Duration::from_secs(1),
         last_tick: Instant::now(),
         current_screen: State::Menu,
