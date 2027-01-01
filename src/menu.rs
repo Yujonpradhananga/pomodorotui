@@ -15,7 +15,7 @@ pub struct TimeOption {
 impl Default for MenuList {
     fn default() -> Self {
         Self {
-            state: ListState::default().with_selected(Some(1)),
+            state: ListState::default().with_selected(Some(0)),
             list_items: vec![
                 TimeOption {
                     label: String::from("Short"),

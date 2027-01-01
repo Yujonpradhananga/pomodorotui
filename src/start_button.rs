@@ -8,6 +8,7 @@ use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
+use crate::menu::MenuList;
 use crate::start_button::State::Running;
 
 pub enum State {
@@ -22,6 +23,7 @@ pub struct App {
     last_tick: Instant,
     exit: bool,
     current_screen: State,
+    menulist: MenuList,
 }
 
 impl App {
@@ -115,6 +117,7 @@ pub fn run_app(terminal: &mut DefaultTerminal) -> io::Result<()> {
     let mut app = App {
         total_seconds: 1500,
         remaining: 1500,
+        menulist: MenuList,
         tick_rate: Duration::from_secs(1),
         last_tick: Instant::now(),
         current_screen: State::Menu,
