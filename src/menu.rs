@@ -46,15 +46,15 @@ impl MenuList {
         self.list_items.get(index).map(|option| option.minutes)
     }
 
-    fn handle_key(&mut self, key: KeyEvent) {
+    fn menu_key(&mut self, key: KeyEvent) {
         match key.code {
             KeyCode::Char('j') | KeyCode::Down => {
-                let mut test = ListState::default();
-                test.select_next();
+                let mut down = ListState::default();
+                down.select_next();
             }
             KeyCode::Char('k') | KeyCode::Up => {
-                let mut test = ListState::default();
-                test.select_previous();
+                let mut down = ListState::default();
+                down.select_previous();
             }
             _ => {}
         }

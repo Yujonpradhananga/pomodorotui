@@ -1,14 +1,14 @@
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::symbols::border;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::symbols::{self, border};
 use ratatui::text::Line;
-use ratatui::widgets::{Block, Widget};
+use ratatui::widgets::{Block, Borders, List, ListItem, StatefulWidget, Widget};
 use ratatui::{DefaultTerminal, Frame, widgets::Paragraph};
 use std::io;
 use std::time::{Duration, Instant};
 
-use crate::menu::MenuList;
+use crate::menu::{self, MenuList};
 use crate::start_button::State::Running;
 
 pub enum State {
@@ -69,6 +69,7 @@ impl App {
             self.current_screen = State::Running;
             self.last_tick = Instant::now();
         }
+        MenuList::default();
     }
 
     fn tick(&mut self) {
@@ -93,11 +94,9 @@ impl Widget for &App {
         match state {
             State::Menu => {
                 let counter_text = "menu".to_string();
-
-                Paragraph::new(counter_text)
-                    .centered()
-                    .block(block)
-                    .render(area, buf);
+                let test = MenuList::default();
+                let mut menu_list = test.selected_minutes();
+                menu_list.unwrap();
             }
             State::Running => {
                 let minutes = self.remaining / 60;
